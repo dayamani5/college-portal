@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Leave App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="margin:0; padding:0; height:100vh; background-image:url('https://dev.gitamw.ac.in/media/institute_images/institute4.JPG'); background-size:cover; background-position:center; background-repeat:no-repeat; font-family:sans-serif; color:white;">
+
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Home</a>
+        {% if session.get('user_id') %}
+            {% if session.get('role') == 'student' %}
+                <a href="{{ url_for('apply_leave') }}">Apply Leave</a>
+                <a href="{{ url_for('raise_complaint') }}">Raise a Complaint</a>
+            {% elif session.get('role') == 'admin' %}
+                <a href="{{ url_for('add_event') }}">Add Event</a>
+                <a href="{{ url_for('view_complaints') }}">View Complaints</a>
+            {% endif %}
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul>
+          {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>

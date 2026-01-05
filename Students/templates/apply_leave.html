@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply Leave</title>
+</head>
+<body style="margin:0; padding:0; height:100vh; background-image:url('https://dev.gitamw.ac.in/media/institute_images/institute4.JPG'); background-size:cover; background-position:center; background-repeat:no-repeat; font-family:sans-serif; color:white;">
+
+    <h2>Apply Leave</h2>
+    <form method="POST">
+        <label>Reason:</label><br>
+        <textarea name="reason" rows="4" cols="50" required></textarea><br><br>
+        <input type="submit" value="Submit Leave">
+    </form>
+
+    <br>
+    <h3>Your Leave Requests</h3>
+    <table border="1" style="background-color: rgba(0,0,0,0.6); color: white; padding: 10px;">
+        <tr>
+            <th>Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+        </tr>
+        {% for leave in leave_requests %}
+        <tr>
+            <td>{{ leave.date_submitted }}</td>
+            <td>{{ leave.reason }}</td>
+            <td>
+                {% if leave.status == 'approved' %}
+                    ✅ Approved
+                {% elif leave.status == 'rejected' %}
+                    ❌ Rejected
+                {% else %}
+                    ⏳ Pending
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+      </table>
+
+    <br>
+    <a href="{{ url_for('student_dashboard') }}" style="color: #00FFFF;">Back to Dashboard</a>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul>
+          {% for category, message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+</body>
+</html>

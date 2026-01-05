@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Events</title>
+</head>
+<body style="margin:0; padding:0; height:100vh; background-image:url('https://dev.gitamw.ac.in/media/institute_images/institute4.JPG'); background-size:cover; background-position:center; background-repeat:no-repeat; font-family:sans-serif; color:white;">
+
+    <h2 style="text-align: center;color: blueviolet;">Events Notification</h2>
+    {% if events %}
+        <ul style="color: rgb(255, 0, 0);">
+        {% for event in events %}
+            <li><strong>{{ event.title }}</strong>: {{ event.description }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No events available.</p>
+    {% endif %}
+    <a href="{{ url_for('student_dashboard') }}">Back to Dashboard</a>
+</body>
+</html>

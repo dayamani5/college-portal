@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome - Student Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .center-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content:first baseline;
+            height: 100vh;
+            text-align: center;
+        }
+
+        h1 {
+            color:crimson; /* Gold */
+            font-size: 3em;
+            margin-bottom: 30px;
+        }
+
+        .nav-links a {
+            background-color: #4B0082; /* Indigo */
+            color: white;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1.2em;
+        }
+        .nav-links a:hover {
+            background-color: #6A0DAD;
+        }
+    </style>
+</head>
+<body style="margin:0; padding:0; background-image:url('https://gitamw.ac.in/media/campus_life/DJI_20241129162818_0212_D-1.jpg'); background-size:cover; background-position:center; background-repeat:no-repeat; font-family:sans-serif; color:white;">
+
+    <div class="center-container">
+        <h1>Welcome to GITAMW Students Portal</h1>
+        <div class="nav-links">
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </div>
+    </div>
+
+</body>
+</html>

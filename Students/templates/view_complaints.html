@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Complaints</title>
+</head>
+<body style="margin:0; padding:0; height:100vh; background-image:url('https://dev.gitamw.ac.in/media/institute_images/institute4.JPG'); background-size:cover; background-position:center; background-repeat:no-repeat; font-family:sans-serif; color:white;">
+    <h2>Complaints</h2>
+    <ul style="color: azure;">
+        {% for c in complaints %}
+            <li><strong>{{ c.username }}:</strong> {{ c.complaint }}</li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+</body>
+</html>

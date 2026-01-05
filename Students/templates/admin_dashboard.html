@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="margin:0; padding:0; height:100vh; background-image:url('https://dev.gitamw.ac.in/media/institute_images/institute4.JPG'); background-size:cover; background-position:center; background-repeat:no-repeat; font-family:sans-serif; color:white;"></body>>
+    <div style="width:100%; text-align:center; padding:20px; font-size:50px; background-color:rgba(0,0,0,0.5);">
+            Welcome, {{ username }}
+        </div>
+    <div style="display:flex; justify-content:center; gap:40px; font-size:25px; margin-top:30px;">
+        <div>
+            <ul>
+                <li><a href="{{ url_for('view_leaves') }}"><button>View Leave Applications</button></a></li>
+                <li><a href="{{ url_for('view_complaints') }}"><button>View Complaints</button></a></li>
+                <li><a href="{{ url_for('create_event') }}"><button>Create Event</button></a></li>
+                <li><a href="{{ url_for('logout') }}"><button>Logout</button></a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

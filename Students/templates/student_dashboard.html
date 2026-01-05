@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="margin:0; padding:0; height:100vh; background-image:url('https://dev.gitamw.ac.in/media/institute_images/institute4.JPG'); background-size:cover; background-position:center; background-repeat:no-repeat; font-family:sans-serif; color:white;">
+
+  <!-- Welcome message at the top -->
+  <div style="width:100%; text-align:center; padding:20px; font-size:50px; background-color:rgba(0,0,0,0.5);">
+    Welcome, {{ username }}
+  </div>
+
+  <!-- Navigation links in a horizontal line -->
+  <div style="display:flex; justify-content:center; gap:40px; font-size:25px; margin-top:30px;">
+    <a href="{{ url_for('apply_leave') }}" style="color:white; text-decoration:none;"><button>Leave</button></a>
+    <a href="{{ url_for('raise_complaint') }}" style="color:white; text-decoration:none;"><button>Raise a Complaint</button></a>
+    <a href="{{ url_for('student_events') }}" style="color:white; text-decoration:none;"><button>Events Notification</button></a>
+    <a href="{{ url_for('logout') }}" style="color:white; text-decoration:none;"><button>Logout</button></a>
+  </div>
+
+</body>
+</html>

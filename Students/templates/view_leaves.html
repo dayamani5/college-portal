@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Leaves</title>
+</head>
+<body style="margin:0; padding:0; height:100vh; background-image:url('https://dev.gitamw.ac.in/media/institute_images/institute4.JPG'); background-size:cover; background-position:center; background-repeat:no-repeat; font-family:sans-serif; color:white;">
+    <h2>Leave Applications</h2>
+    <table border="1">
+        <tr>
+            <th>Username</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for leave in leaves %}
+        <tr style="color: rgb(255, 0, 0); font-size:large;">
+            <td>{{ leave.username }}</td>
+            <td>{{ leave.reason }}</td>
+            <td>{{ leave.status }}</td>
+            <td>
+                <a href="{{ url_for('update_leave', leave_id=leave.id|string, action='accept') }}">Accept</a> |
+                <a href="{{ url_for('update_leave', leave_id=leave.id|string, action='reject') }}">Reject</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+</body>
+</html>
